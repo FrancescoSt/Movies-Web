@@ -49,7 +49,7 @@ Movies-Web/
 └── movies-web-angular/   ← frontend (Angular)
 ```
 
-> In alternativa puoi scaricare lo ZIP dalla pagina GitHub (pulsante verde **Code → Download ZIP**) ed estrarlo.
+> In alternativa puoi scaricare lo ZIP dalla pagina GitHub (pulsante **Code → Download ZIP**) ed estrarlo.
 
 ---
 
