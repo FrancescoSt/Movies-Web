@@ -1,0 +1,24 @@
+/* Griglia responsive: le card vanno a capo da sole quando non c'è più spazio.
+   auto-fit elimina le colonne vuote e justify-content le centra nella pagina */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 22rem));
+    grid-auto-rows: 1fr; /* tutte le righe alte uguali */
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Desktop: al massimo 4 colonne di larghezza fissa, centrate */
+@media screen and (min-width: 992px) {
+    .movie-container {
+        grid-template-columns: repeat(auto-fit, max(15rem, calc((100% - 3 * 1.5rem) / 4)));
+        gap: 1.5rem;
+    }
+}
+
+/* Schermi molto larghi: fino a 5 colonne, centrate */
+@media screen and (min-width: 1400px) {
+    .movie-container {
+        grid-template-columns: repeat(auto-fit, max(15rem, calc((100% - 4 * 1.5rem) / 5)));
+    }
+}

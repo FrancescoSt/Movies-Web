@@ -1,0 +1,43 @@
+* {
+    color: #464c52;
+    box-sizing: border-box;
+    border: 0;
+    padding: 0;
+}
+
+/* Immagine di sfondo per tutta la pagina tranne la navbar (alta 4.25rem).
+   Il velo scuro sopra l'immagine rende leggibile il testo bianco. */
+#pageBackground {
+    min-height: calc(100vh - 4.25rem);
+    width: 100%;
+    margin: 0;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url('/img/netflix-background.jpg') center / cover no-repeat fixed;
+    color: #fff;
+}
+
+#pageBackground * {
+    color: #fff;
+}
+
+.nav-link.active {
+    font-weight: 700;
+    color: #ffc107; /* giallo "warning" come i pulsanti */
+}
+
+.nav-link.active i {
+    color: inherit;
+}
+
+.navbar {
+    min-height: 4.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Distanza del contenuto dai bordi sinistro e destro */
+.navbar .container-fluid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}

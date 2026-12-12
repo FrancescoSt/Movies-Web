@@ -1,0 +1,39 @@
+<div class="card d-flex w-100">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-1">
+            <p class="card-text mb-0"><strong>Titolo:</strong> {{ movie().title }}</p>
+
+            <div class="dropdown">
+                <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <fa-icon [icon]="faMenu"></fa-icon>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <button type="button" class="dropdown-item text-primary" data-bs-toggle="modal"
+                            data-bs-target="#addMovieModal" (click)="editMovie()">
+                            <fa-icon [icon]="faPen"></fa-icon>
+                            Modifica
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item text-danger" (click)="deleteMovie()">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                            Elimina
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="card-text mb-1"><strong>Sottotitolo:</strong> {{ movie().subtitle }}</p>
+        <p class="card-text mb-1"><strong>Regista:</strong> {{ movie().director }}</p>
+        <p class="card-text mb-1"><strong>Descrizione:</strong> {{ movie().description }}</p>
+        <p class="card-text mb-0"><strong>Disponibile su:</strong>
+            @for (channel of movie().streaming_channels; track channel.id) {
+            {{ channel.name }}@if (!$last) {,}
+            } @empty {
+            <span class="text-muted"> non disponibile</span>
+            }
+        </p>
+    </div>
+</div>

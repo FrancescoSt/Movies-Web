@@ -1,0 +1,40 @@
+<div class="modal fade" id="addChannelModal" tabindex="-1" aria-labelledby="addChannelModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="addChannelModalTitle">Aggiungi un nuovo canale di streaming</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"
+                    (click)="resetForm()"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="addChannelForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group mb-2">
+                        <label for="channelName">Nome: *</label>
+                        <input type="text" id="channelName" class="form-control" formControlName="name"
+                            (input)="giaEsistente = false"
+                            [class.is-invalid]="campoNonValido() || giaEsistente" />
+                        @if (campoNonValido()) {
+                            @if (addChannelForm.get('name')?.hasError('required')) {
+                            <div class="invalid-feedback d-block">Il nome del canale è obbligatorio</div>
+                            }
+                            @if (addChannelForm.get('name')?.hasError('maxlength')) {
+                            <div class="invalid-feedback d-block">Massimo 250 caratteri</div>
+                            }
+                        }
+                        @if (giaEsistente) {
+                        <div class="invalid-feedback d-block">Esiste già un canale con questo nome</div>
+                        }
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end mt-4">
+                        <button type="submit" class="btn btn-success">Aggiungi</button>
+                        <button #closeBtn type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                            (click)="resetForm()">
+                            Chiudi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

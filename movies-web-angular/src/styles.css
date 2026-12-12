@@ -1,0 +1,28 @@
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+}
+
+/* Contenuto sopra lo sfondo: colore di base bianco */
+#pageBackground {
+  --bs-body-color: #fff;
+  --bs-heading-color: #fff;
+  --bs-emphasis-color: #fff;
+}
+
+/* Pannello dei film e card semitrasparenti, così si vede lo sfondo */
+#pageBackground #movies {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+#pageBackground .card {
+  --bs-card-bg: rgba(20, 20, 20, 0.7);
+  --bs-card-color: #fff;
+  --bs-card-border-color: rgba(255, 255, 255, 0.15);
+}

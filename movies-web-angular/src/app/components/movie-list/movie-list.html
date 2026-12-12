@@ -1,0 +1,55 @@
+<div class="row">
+    <div class="col-12">
+        <div id="movies" class="shadow p-4 rounded">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="fw-bold">Film</h2>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-warning rounded-circle" data-bs-toggle="modal"
+                        data-bs-target="#addChannelModal" aria-label="Aggiungi un canale di streaming"
+                        title="Aggiungi canale di streaming">
+                        <span class="fa-solid fa-tv"></span>
+                    </button>
+                    <button type="button" class="btn btn-warning rounded-circle fw-bold" data-bs-toggle="modal"
+                        data-bs-target="#addMovieModal" aria-label="Aggiungi un nuovo film" title="Aggiungi film"
+                        (click)="openAdd()">
+                        +
+                    </button>
+                </div>
+            </div>
+            <hr />
+            <!-- NEW! -->
+            <div class="movie-container">
+                @for(movie of movieList(); track movie.id){
+                <app-movie-item [movie]="movie" (deleteMovieEvent)="onDeleteMovie(movie.id)"
+                    (editMovieEvent)="openEdit($event)">
+                </app-movie-item>
+                }@empty {
+                <p>Nessun film trovato</p>
+                }
+
+            </div>
+            <!-- -->
+        </div>
+    </div>
+</div>
+
+<app-movie-modal [channelList]="channelList()" [movieToEdit]="selectedMovie()"
+    (addMovieEvent)="onAddMovie($event)" (editMovieEvent)="onEditMovie($event)">
+</app-movie-modal>
+
+<app-channel-modal [channelList]="channelList()" (addChannelEvent)="onAddChannel($event)">
+</app-channel-modal>
+
+<!-- Toast di conferma/errore in basso a destra (Extra Point) -->
+@if (toast(); as t) {
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast show align-items-center border-0" [class.text-bg-success]="t.tipo === 'success'"
+        [class.text-bg-danger]="t.tipo === 'danger'" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">{{ t.testo }}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Chiudi"
+                (click)="toast.set(null)"></button>
+        </div>
+    </div>
+</div>
+}

@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-sm bg-white shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/">
+            <img src="img/logo.png" alt="" width="36" height="36" class="me-2">Movies Web
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Apri menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-sm-center">
+                @if (isUserLogged()) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
+                        [routerLinkActiveOptions]="{ exact: true }">
+                        <i class="fa-solid fa-house me-1"></i>Homepage
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <span class="navbar-text mx-sm-3">Benvenuto <strong>{{ username() }}</strong></span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/change-password" routerLinkActive="active"
+                        ariaCurrentWhenActive="page">
+                        <i class="fa-solid fa-key me-1"></i>Cambia password
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <app-logout></app-logout>
+                </li>
+                } @else if (!isLoginPage()) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i>Login
+                    </a>
+                </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- Sfondo a tutta pagina (tranne la navbar), tema scuro con testo bianco -->
+<main id="pageBackground" data-bs-theme="dark">
+  <div class="container-fluid py-3">
+    <!-- Contenuto principale -->
+    <router-outlet></router-outlet>
+  </div>
+</main>

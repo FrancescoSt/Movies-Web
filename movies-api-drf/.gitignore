@@ -1,0 +1,38 @@
+# Ambiente virtuale
+venv/
+.venv/
+env/
+
+# Cache e bytecode Python
+__pycache__/
+*.py[cod]
+
+# Cache di mypy e altri tool
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Database locale SQLite
+db.sqlite3
+db.sqlite3-journal
+
+# Variabili d'ambiente e segreti
+.env
+.env.*
+!.env.example
+
+# File generati da Django
+staticfiles/
+media/
+*.log
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini

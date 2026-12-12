@@ -1,0 +1,107 @@
+<div class="modal fade" id="addMovieModal" tabindex="-1" aria-labelledby="addMovieModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="addMovieModalTitle">
+                    {{ movieToEdit() ? 'Modifica il film' : 'Aggiungi un nuovo film' }}
+                </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"
+                    (click)="resetForm()"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="addMovieForm" (ngSubmit)="onSubmit()">
+
+                    @if (tentatoInvio && addMovieForm.invalid) {
+                    <div class="alert alert-danger py-2">
+                        @if (campiMancanti().length > 0) {
+                            Compila i campi obbligatori: {{ campiMancanti().join(', ') }}
+                        } @else {
+                            Controlla i campi evidenziati in rosso.
+                        }
+                    </div>
+                    }
+
+                    <div class="form-group mb-2">
+                        <label for="title">Titolo: *</label>
+                        <input type="text" id="title" class="form-control" formControlName="title"
+                            [class.is-invalid]="campoNonValido('title')" />
+                        @if (campoNonValido('title')) {
+                            @if (addMovieForm.get('title')?.hasError('required')) {
+                            <div class="invalid-feedback d-block">Il titolo è obbligatorio</div>
+                            }
+                            @if (addMovieForm.get('title')?.hasError('maxlength')) {
+                            <div class="invalid-feedback d-block">Massimo 250 caratteri</div>
+                            }
+                        }
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label for="subtitle">Sottotitolo: *</label>
+                        <input type="text" id="subtitle" class="form-control" formControlName="subtitle"
+                            [class.is-invalid]="campoNonValido('subtitle')" />
+                        @if (campoNonValido('subtitle')) {
+                            @if (addMovieForm.get('subtitle')?.hasError('required')) {
+                            <div class="invalid-feedback d-block">Il sottotitolo è obbligatorio</div>
+                            }
+                            @if (addMovieForm.get('subtitle')?.hasError('maxlength')) {
+                            <div class="invalid-feedback d-block">Massimo 250 caratteri</div>
+                            }
+                        }
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label for="director">Regista: *</label>
+                        <input type="text" id="director" class="form-control" formControlName="director"
+                            [class.is-invalid]="campoNonValido('director')" />
+                        @if (campoNonValido('director')) {
+                            @if (addMovieForm.get('director')?.hasError('required')) {
+                            <div class="invalid-feedback d-block">Il regista è obbligatorio</div>
+                            }
+                            @if (addMovieForm.get('director')?.hasError('maxlength')) {
+                            <div class="invalid-feedback d-block">Massimo 100 caratteri</div>
+                            }
+                        }
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label for="description">Descrizione: *</label>
+                        <textarea id="description" class="form-control" formControlName="description"
+                            [class.is-invalid]="campoNonValido('description')"></textarea>
+                        @if (campoNonValido('description')) {
+                            @if (addMovieForm.get('description')?.hasError('required')) {
+                            <div class="invalid-feedback d-block">La descrizione è obbligatoria</div>
+                            }
+                            @if (addMovieForm.get('description')?.hasError('maxlength')) {
+                            <div class="invalid-feedback d-block">Massimo 1000 caratteri</div>
+                            }
+                        }
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label for="channels">Canali di streaming: *</label>
+                        <select id="channels" class="form-control" formControlName="streaming_channel_ids" multiple
+                            [class.is-invalid]="campoNonValido('streaming_channel_ids')">
+                            @for (channel of channelList(); track channel.id) {
+                            <option [ngValue]="channel.id">{{channel.name}}</option>
+                            }
+                        </select>
+                        @if (campoNonValido('streaming_channel_ids')) {
+                        <div class="invalid-feedback d-block">Seleziona almeno un canale</div>
+                        }
+                        <small class="text-muted">Tieni premuto Ctrl per selezionarne più di uno.</small>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end mt-4">
+                        <button type="submit" class="btn btn-success">
+                            {{ movieToEdit() ? 'Salva' : 'Crea' }}
+                        </button>
+                        <button #closeBtn type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                            (click)="resetForm()">
+                            Chiudi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
